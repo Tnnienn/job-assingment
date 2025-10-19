@@ -32,6 +32,10 @@ button {
     background-color: #e4e7eb;
     color: #1f2933;
     transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out, background-color 0.1s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
 }
 
 button.primary {
@@ -46,6 +50,15 @@ button.danger {
 
 button.danger:hover {
     background-color: #b91c1c;
+}
+
+button.icon {
+    padding: 0.45rem 0.65rem;
+    background-color: #e2e8f0;
+}
+
+button.icon:hover {
+    background-color: #cbd5f5;
 }
 
 button:hover {
