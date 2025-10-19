@@ -22,10 +22,14 @@ public class PetService {
     }
 
     public Pet getPet(Long id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Pet not found: " + id));
     }
 
     public void deletePet(Long id) {
+        if( !repository.existsById(id)) {
+            throw new NotFoundException("Pet not found: " + id);
+        }
         repository.deleteById(id);
     }
 

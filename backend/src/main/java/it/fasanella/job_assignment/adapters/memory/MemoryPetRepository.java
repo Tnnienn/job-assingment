@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class MemoryPetRepository implements PetRepository {
 
     private final Map<Long, Pet> store = new ConcurrentHashMap<>();
-    private final AtomicLong seq = new AtomicLong(1);
+    private final AtomicLong seq = new AtomicLong(0);
 
     @Override
     public Pet save(Pet pet) {
