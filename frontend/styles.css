@@ -1,0 +1,193 @@
+:root {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1f2933;
+    background-color: #f8f9fb;
+}
+
+body {
+    margin: 0;
+    padding: 0 1.5rem 2rem;
+    background: var(--app-bg, #f8f9fb);
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 0 1rem;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+button {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background-color: #e4e7eb;
+    color: #1f2933;
+    transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out, background-color 0.1s ease-in-out;
+}
+
+button.primary {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+button.danger {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+button.danger:hover {
+    background-color: #b91c1c;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(31, 41, 51, 0.12);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.table-section {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.pets-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pets-table caption {
+    text-align: left;
+    padding: 1rem;
+    font-weight: 600;
+    color: #52606d;
+}
+
+.pets-table th,
+.pets-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e4e7eb;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.pets-table th {
+    background: #f1f5f9;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #52606d;
+}
+
+.pets-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.pets-table .actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pets-table .empty {
+    text-align: center;
+    color: #52606d;
+}
+
+/* Modal */
+
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    width: min(420px, calc(100% - 2rem));
+    box-shadow: 0 32px 60px rgba(15, 23, 42, 0.2);
+}
+
+dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-header button {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0;
+}
+
+.form-fields {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.form-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.form-fields input {
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem;
+    font-size: 1rem;
+}
+
+.form-error {
+    color: #b91c1c;
+    padding: 0 1.5rem;
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem 1.25rem;
+    border-top: 1px solid #e4e7eb;
+}
+
+@media (max-width: 640px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Manager</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Pet Manager</h1>
+        <button type="button" id="add-pet-button" class="primary">+ Add Pet</button>
+    </header>
+
+    <main>
+        <section class="table-section">
+            <table class="pets-table" aria-describedby="table-description">
+                <caption id="table-description">Existing pets fetched from the backend service.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Species</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Owner</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pets-table-body">
+                    <tr>
+                        <td colspan="5" class="empty">Loading pets…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <dialog id="pet-modal" aria-labelledby="modal-title">
+        <form method="dialog" id="pet-form">
+            <header class="modal-header">
+                <h2 id="modal-title">Add a Pet</h2>
+                <button type="button" id="modal-close" aria-label="Close">×</button>
+            </header>
+
+            <div class="form-fields">
+                <label>
+                    <span>Name</span>
+                    <input type="text" name="name" required autocomplete="off">
+                </label>
+                <label>
+                    <span>Species</span>
+                    <input type="text" name="species" required autocomplete="off">
+                </label>
+                <label>
+                    <span>Age</span>
+                    <input type="number" name="age" min="0" step="1" required>
+                </label>
+                <label>
+                    <span>Owner</span>
+                    <input type="text" name="ownerName" autocomplete="off">
+                </label>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <footer class="modal-actions">
+                <button type="button" id="modal-cancel">Cancel</button>
+                <button type="submit" class="primary">Save</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <script src="./app.js" type="module"></script>
+</body>
+</html>
